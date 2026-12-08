@@ -3,7 +3,6 @@ class Solution {
         Map<String, List<String>> map = new HashMap<>();
 
         for (String s : strs) {
-
             int[] freq = new int[26];
 
             for (char c : s.toCharArray()) {
@@ -11,12 +10,13 @@ class Solution {
             }
 
             StringBuilder sb = new StringBuilder();
-            for (int c : freq) {
-                sb.append(c).append("#");
+
+            for (int n : freq) {
+                sb.append(n).append("#");
             }
 
             String key = sb.toString();
-
+            
             if (map.containsKey(key)) {
                 map.get(key).add(s);
             } else {
@@ -25,15 +25,6 @@ class Solution {
                 map.put(key, list);
             }
         }
-
-        // List<List<String>> ans = new ArrayList<>();
-
-        // for (List<String> value : map.values()) {
-        //     ans.add(value);
-        // }
-
-        // return ans;
-        // The above can be written as:
 
         return new ArrayList<>(map.values());
     }
