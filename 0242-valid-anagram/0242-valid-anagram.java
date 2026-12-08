@@ -1,9 +1,6 @@
 class Solution {
     public boolean isAnagram(String s, String t) {
-        int m = s.length();
-        int n = t.length();
-
-        if (m != n) {
+        if (s.length() != t.length()) {
             return false;
         }
 
@@ -17,12 +14,11 @@ class Solution {
             freq[c - 'a']--;
         }
 
-        for (int num : freq) {
-            if (num != 0) {
+        for (int n : freq) {
+            if (n != 0) {
                 return false;
             }
         }
-
         return true;
     }
 }
