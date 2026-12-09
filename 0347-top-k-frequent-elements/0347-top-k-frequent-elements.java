@@ -6,7 +6,7 @@ class Solution {
             map.put(num, map.getOrDefault(num, 0) + 1);
         }
 
-        Queue<Integer> pq = new PriorityQueue<>(Comparator.comparingInt(map::get));
+        Queue<Integer> pq = new PriorityQueue<>((a,b)->map.get(a)-map.get(b));
 
         for (int num : map.keySet()) {
             pq.offer(num);
